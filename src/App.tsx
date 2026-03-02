@@ -501,7 +501,7 @@ const Home = ({ setCurrentPath }: any) => (
     </section>
 
     {/* Why Choose Stylos - Clinical List */}
-    <section className="py-0 flex flex-col lg:flex-row bg-[#0c4a6e] border-y border-[#082f49]">
+    {/* <section className="py-0 flex flex-col lg:flex-row bg-[#0c4a6e] border-y border-[#082f49]">
       <div className="lg:w-1/2 p-12 lg:p-24 flex flex-col justify-center">
         <Reveal direction="up">
           <span className="text-[#0284c7] font-semibold tracking-widest uppercase text-xs mb-4 block">Institutional Value</span>
@@ -529,7 +529,7 @@ const Home = ({ setCurrentPath }: any) => (
         </ul>
       </div>
       <div className="lg:w-1/2 min-h-[400px] lg:min-h-full bg-[url('https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center opacity-90"></div>
-    </section>
+    </section> */}
 
     {/* Leadership Preview */}
     <section className="py-24 bg-[#f8fafc]">
