@@ -73,10 +73,10 @@ const PRODUCTS: any[] = [
 ];
 
 const LEADERSHIP: any[] = [
-  { id: 1, name: 'Vrushali Randive', role: 'Director', bio: 'Driving the strategic vision of Stylos Healthcare with a focus on ethical growth and operational excellence.', quote: 'Our commitment is to integrity-led healthcare solutions that truly matter.', type: 'director' },
-  { id: 2, name: 'Pallavi Charhate', role: 'Director', bio: 'Championing innovation and quality assurance to ensure Stylos sets new benchmarks in the pharmaceutical sector.', quote: 'Quality is not an act, it is our core habit.', type: 'director' },
-  { id: 3, name: 'Madan Randive', role: 'CEO & Head of Marketing and Sales', bio: 'Leading global expansion and market penetration with over two decades of pharmaceutical sales expertise.', quote: 'Connecting breakthrough science with the patients who need it most.', type: 'executive' },
-  { id: 4, name: 'Sachin Charhate', role: 'CFO & Technical Director', bio: 'Overseeing financial strategy and technical operations, ensuring robust and compliant manufacturing processes.', quote: 'Precision in our operations translates to precision in our formulations.', type: 'executive' }
+  // { id: 1, name: 'Vrushali Randive', role: 'Director', bio: 'Driving the strategic vision of Stylos Healthcare with a focus on ethical growth and operational excellence.', quote: 'Our commitment is to integrity-led healthcare solutions that truly matter.', type: 'director' },
+  // { id: 2, name: 'Pallavi Charhate', role: 'Director', bio: 'Championing innovation and quality assurance to ensure Stylos sets new benchmarks in the pharmaceutical sector.', quote: 'Quality is not an act, it is our core habit.', type: 'director' },
+  // { id: 3, name: 'Madan Randive', role: 'CEO & Head of Marketing and Sales', bio: 'Leading global expansion and market penetration with over two decades of pharmaceutical sales expertise.', quote: 'Connecting breakthrough science with the patients who need it most.', type: 'executive' },
+  // { id: 4, name: 'Sachin Charhate', role: 'CFO & Technical Director', bio: 'Overseeing financial strategy and technical operations, ensuring robust and compliant manufacturing processes.', quote: 'Precision in our operations translates to precision in our formulations.', type: 'executive' }
 ];
 
 const CORE_VALUES: any[] = [
@@ -128,7 +128,7 @@ const Navbar = ({ currentPath, setCurrentPath }: any) => {
     { name: 'About Us', path: 'about' },
     { name: 'Products', path: 'products' },
     { name: 'Quality & Innovation', path: 'quality' },
-    { name: 'Leadership', path: 'leadership' },
+    // { name: 'Leadership', path: 'leadership' },
     { name: 'Contact Us', path: 'contact' },
   ];
 
@@ -228,7 +228,8 @@ const Footer = ({ setCurrentPath }: any) => (
         <div>
           <h3 className="text-sm font-semibold mb-6 text-white uppercase tracking-wider">Corporate</h3>
           <ul className="space-y-3">
-            {['Home', 'About Us', 'Products', 'Leadership', 'Contact Us'].map((item: any) => (
+            {['Home', 'About Us', 'Products', //'Leadership', 
+            'Contact Us'].map((item: any) => (
               <li key={item}>
                 <button
                   onClick={() => { setCurrentPath(item.toLowerCase().split(' ')[0]); window.scrollTo(0, 0); }}
@@ -1085,7 +1086,7 @@ export default function App() {
         {currentPath === 'about' && <About />}
         {currentPath === 'products' && <Products />}
         {currentPath === 'quality' && <Quality />}
-        {currentPath === 'leadership' && <LeadershipPage />}
+        {/* {currentPath === 'leadership' && <LeadershipPage />} */}
         {currentPath === 'contact' && <Contact />}
       </main>
 
