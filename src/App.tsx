@@ -17,6 +17,11 @@ import {
 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import logoImage from './stylos-logo.jpeg';
+import neoGenzImage from './assets/product-images/NeoGenz.jpeg';
+import neoTofastImage from './assets/product-images/NeoTofast.jpeg';
+import osistyImage from './assets/product-images/Osisty.jpeg';
+import stycosysImage from './assets/product-images/Stycosys.jpeg';
+import styfleksMrImage from './assets/product-images/Styfleks-MR.jpeg';
 
 // --- ANIMATION HOOK & COMPONENT ---
 const useIntersectionObserver = (options: any = {}) => {
@@ -64,11 +69,11 @@ const Reveal = ({ children, delay = 0, direction = 'up', className = '' }: any) 
 
 // --- DATA ---
 const PRODUCTS: any[] = [
-  { id: 1, name: 'NEOTOFAST', sub: 'Tofacitinib 5 mg', desc: 'Advanced Janus kinase (JAK) inhibitor for the treatment of rheumatoid arthritis and related inflammatory conditions.', category: 'Immunology' },
-  { id: 2, name: 'OSISTY', sub: 'Bone Health Matrix', desc: 'Comprehensive formulation for bone density support, ensuring optimal calcium absorption and skeletal strength.', category: 'Orthopedics' },
-  { id: 3, name: 'NEOGENZ', sub: 'Cellular Rejuvenation', desc: 'Next-generation cellular health supplement designed to combat oxidative stress and support metabolic function.', category: 'Wellness & Anti-Aging' },
-  { id: 4, name: 'STYFLEKS MR', sub: 'Muscle Relaxant Complex', desc: 'Targeted muscle relaxant with rapid onset action for acute musculoskeletal spasms and associated discomfort.', category: 'Pain Management' },
-  { id: 5, name: 'STYCOSYS', sub: 'Systemic Modulator', desc: 'Precision-engineered systemic formulation for complex metabolic regulation and homeostasis support.', category: 'Internal Medicine' },
+  { id: 1, name: 'NEOTOFAST', sub: 'Tofacitinib 5 mg', desc: 'Advanced Janus kinase (JAK) inhibitor for the treatment of rheumatoid arthritis and related inflammatory conditions.', category: 'Immunology', image: neoTofastImage },
+  { id: 2, name: 'OSISTY', sub: 'Bone Health Matrix', desc: 'Comprehensive formulation for bone density support, ensuring optimal calcium absorption and skeletal strength.', category: 'Orthopedics', image: osistyImage },
+  { id: 3, name: 'NEOGENZ', sub: 'Cellular Rejuvenation', desc: 'Next-generation cellular health supplement designed to combat oxidative stress and support metabolic function.', category: 'Wellness & Anti-Aging', image: neoGenzImage },
+  { id: 4, name: 'STYFLEKS MR', sub: 'Muscle Relaxant Complex', desc: 'Targeted muscle relaxant with rapid onset action for acute musculoskeletal spasms and associated discomfort.', category: 'Pain Management', image: styfleksMrImage },
+  { id: 5, name: 'STYCOSYS', sub: 'Systemic Modulator', desc: 'Precision-engineered systemic formulation for complex metabolic regulation and homeostasis support.', category: 'Internal Medicine', image: stycosysImage },
   { id: 6, name: 'FROZEL ICEROLL', sub: 'Topical Analgesic', desc: 'Innovative cryo-therapy roll-on for instant localized pain relief, reducing inflammation through targeted cooling.', category: 'Topical Pain Relief' }
 ];
 
@@ -712,15 +717,24 @@ const Products = () => (
         <Reveal key={product.id} direction="up" delay={idx * 100}>
           <div className={`bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col md:flex-row ${idx % 2 !== 0 ? 'md:flex-row-reverse' : ''} hover:shadow-md transition-shadow`}>
 
-            {/* Product Image Placeholder */}
-            <div className={`md:w-2/5 bg-slate-50 p-12 flex items-center justify-center relative overflow-hidden group border-b md:border-b-0 ${idx % 2 !== 0 ? 'md:border-l' : 'md:border-r'} border-slate-200`}>
+            {/* Product Image */}
+            <div className={`w-full h-72 sm:h-80 md:w-2/5 md:h-auto md:min-h-[28rem] bg-slate-50 p-4 sm:p-8 flex items-center justify-center relative overflow-hidden group border-b md:border-b-0 ${idx % 2 !== 0 ? 'md:border-l' : 'md:border-r'} border-slate-200`}>
               <div className="absolute inset-0 bg-gradient-to-br from-transparent to-[#0284c7]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              {/* Simulated 3D Box / Packaging Placeholder */}
-              <div className="w-48 h-64 bg-white rounded-lg shadow-lg flex flex-col items-center justify-center border border-slate-100 transform group-hover:scale-105 transition-transform duration-500 relative z-10">
-                <Pill className="w-12 h-12 text-[#0c4a6e] mb-4 stroke-[1.5]" />
-                <h3 className="font-bold text-[#0c4a6e] tracking-widest text-center px-2">{product.name}</h3>
-                <span className="text-[9px] text-slate-400 mt-2 uppercase tracking-widest">{product.category}</span>
-              </div>
+              {product.image ? (
+                <img
+                  src={product.image}
+                  alt={`${product.name} product packaging`}
+                  loading="lazy"
+                  decoding="async"
+                  className="relative z-10 w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <div className="relative z-10 w-48 h-56 max-w-full bg-white rounded-lg shadow-lg flex flex-col items-center justify-center border border-slate-100">
+                  <Pill className="w-12 h-12 text-[#0c4a6e] mb-4 stroke-[1.5]" />
+                  <h3 className="font-bold text-[#0c4a6e] tracking-widest text-center px-2">{product.name}</h3>
+                  <span className="text-[9px] text-slate-400 mt-2 uppercase tracking-widest">{product.category}</span>
+                </div>
+              )}
             </div>
 
             {/* Product Details */}
