@@ -873,68 +873,6 @@ const Quality = () => (
   </div>
 );
 
-const LeadershipPage = () => (
-  <div className="pt-24 pb-32 bg-[#f8fafc]">
-    <div className="bg-[#0c4a6e] py-24 text-center px-4 relative overflow-hidden">
-      {/* Background Image Overlay */}
-      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600165642369-f609e6a2daa2?q=80&w=1496&auto=format&fit=crop')] opacity-20 bg-cover bg-center mix-blend-overlay"></div>
-      <Reveal direction="up">
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 relative z-10 tracking-tight">Quality & Innovation</h1>
-        <p className="text-[#ffffff] text-sm font-semibold tracking-widest uppercase relative z-10">The Science Behind Stylos</p>
-      </Reveal>
-    </div>
-
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
-
-      <Reveal direction="up">
-        <h2 className="text-xl font-bold text-[#0c4a6e] mb-8 uppercase tracking-widest border-b border-slate-200 pb-4">Board of Directors</h2>
-      </Reveal>
-      <div className="grid grid-cols-1 gap-8 mb-20">
-        {LEADERSHIP.filter((l: any) => l.type === 'director').map((leader: any, idx: any) => (
-          <Reveal key={leader.id} direction="up" delay={idx * 100}>
-            <div className="bg-white rounded-xl border border-slate-200 p-8 shadow-sm flex flex-col md:flex-row items-center md:items-start gap-8">
-              <div className="w-32 h-32 shrink-0 rounded-lg bg-slate-100 overflow-hidden">
-                <img src={`https://ui-avatars.com/api/?name=${encodeURIComponent(leader.name)}&background=f0f9ff&color=0c4a6e&size=300`} alt={leader.name} className="w-full h-full object-cover grayscale" />
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold text-[#0c4a6e] mb-1">{leader.name}</h3>
-                <p className="text-[#0284c7] text-xs font-semibold uppercase tracking-wider mb-4">{leader.role}</p>
-                <p className="text-slate-600 text-sm leading-relaxed mb-4 font-light">{leader.bio}</p>
-                <blockquote className="border-l-2 border-[#0284c7] pl-4 italic text-slate-500 text-sm">
-                  "{leader.quote}"
-                </blockquote>
-              </div>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-
-      <Reveal direction="up">
-        <h2 className="text-xl font-bold text-[#0c4a6e] mb-8 uppercase tracking-widest border-b border-slate-200 pb-4">Executive Management</h2>
-      </Reveal>
-      <div className="grid grid-cols-1 gap-8">
-        {LEADERSHIP.filter((l: any) => l.type === 'executive').map((leader: any, idx: any) => (
-          <Reveal key={leader.id} direction="up" delay={idx * 100}>
-            <div className="bg-white rounded-xl border border-slate-200 p-8 shadow-sm flex flex-col md:flex-row items-center md:items-start gap-8">
-              <div className="w-32 h-32 shrink-0 rounded-lg bg-slate-100 overflow-hidden">
-                <img src={`https://ui-avatars.com/api/?name=${encodeURIComponent(leader.name)}&background=f0f9ff&color=0c4a6e&size=300`} alt={leader.name} className="w-full h-full object-cover grayscale" />
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold text-[#0c4a6e] mb-1">{leader.name}</h3>
-                <p className="text-[#0284c7] text-xs font-semibold uppercase tracking-wider mb-4">{leader.role}</p>
-                <p className="text-slate-600 text-sm leading-relaxed mb-4 font-light">{leader.bio}</p>
-                <blockquote className="border-l-2 border-[#0284c7] pl-4 italic text-slate-500 text-sm">
-                  "{leader.quote}"
-                </blockquote>
-              </div>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-
-    </div>
-  </div>
-);
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', organization: '', message: '' });
